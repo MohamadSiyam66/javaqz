@@ -336,7 +336,7 @@ public class DevOpsQuiz {
 
     /** Score out of QUESTIONS_PER_GAME as a percentage. */
     static double calculatePercentage(int score) {
-        return score * 10.0 / QUESTIONS_PER_GAME;
+        return score * 100.0 / QUESTIONS_PER_GAME;
     }
 
     /** A/B/C/D (any case, surrounding spaces allowed), or null for anything else. */
