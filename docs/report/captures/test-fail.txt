@@ -1,0 +1,10 @@
+# deliberate bug in calculatePercentage (src/DevOpsQuiz.java):
+-        return score * 100.0 / QUESTIONS_PER_GAME;
++        return score * 10.0 / QUESTIONS_PER_GAME;
+$ javac --release 17 -d build/test-classes -cp build/classes:$JUNIT_JARS test/DevOpsQuizTest.java
+$ java ... (JUnit Platform launcher) --scan-class-path
+[         6 tests found           ]
+[         5 tests successful      ]
+[         1 tests failed          ]
+JUnit Jupiter:DevOpsQuizTest:The score counts only correct answers and converts to a percentage
+=> org.opentest4j.AssertionFailedError: expected: <70.0> but was: <7.0>
