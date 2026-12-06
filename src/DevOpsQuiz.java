@@ -17,7 +17,7 @@ import java.util.NoSuchElementException;
 import java.util.Scanner;
 
 public class DevOpsQuiz {
-    static final String VERSION = "1.0.0";
+    static final String VERSION = "1.1.0";
     private static final Scanner INPUT = new Scanner(System.in);
     /** Scores folder: QUIZ_DATA_DIR if set (the Docker image sets /app/data), else ./data. */
     private static final Path DATA_DIR = Paths.get(
@@ -167,6 +167,7 @@ public class DevOpsQuiz {
         Collections.shuffle(pool);
         List<Question> selectedQuestions = pool.subList(0, QUESTIONS_PER_GAME);
         int score = 0;
+        List<Question> missed = new ArrayList<Question>();
 
         System.out.println("\n========== QUIZ STARTED ==========");
         System.out.println("Answer each question by entering A, B, C, or D.");
@@ -187,12 +188,14 @@ public class DevOpsQuiz {
                 score++;
                 System.out.println("Correct! " + question.explanation);
             } else {
+                missed.add(question);
                 System.out.println("Incorrect. Correct answer: "
                         + question.correctAnswer + ". " + question.explanation);
             }
         }
 
         displayResult(score);
+        displayReview(missed);
         saveHighScore(username, score);
         log("INFO", "Game finished: user=" + username + ", category=" + categoryName
                 + ", score=" + score + "/" + QUESTIONS_PER_GAME);
@@ -224,6 +227,21 @@ public class DevOpsQuiz {
             System.out.println("Keep learning! Review the topics and try again.");
         }
         System.out.println("===================================");
+    }
+
+    private static void displayReview(List<Question> missed) {
+        if (missed.isEmpty()) {
+            return;
+        }
+        System.out.println("\n=========== ANSWER REVIEW ===========");
+        System.out.println("Questions answered incorrectly: " + missed.size());
+        for (Question question : missed) {
+            System.out.println("\n[" + question.category + "] " + question.text);
+            System.out.println("Correct answer: " + question.correctAnswer + ". "
+                    + question.choices[question.correctAnswer - 'A']);
+            System.out.println(question.explanation);
+        }
+        System.out.println("=====================================");
     }
 
     private static void displayRules() {
