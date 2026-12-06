@@ -4,6 +4,16 @@ All notable changes to DevOpsQuiz are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/): MAJOR.MINOR.PATCH.
 
+## [1.1.0] - 2026-12-06
+
+### Added
+- End-of-game review: after the result, the quiz lists every question answered incorrectly with
+  the correct answer and its explanation.
+- `--version` prints the application version.
+
+### Changed
+- Version constant raised to 1.1.0.
+
 ## [1.0.0] - 2026-12-06
 
 First stable release.
@@ -21,4 +31,5 @@ First stable release.
 - Jenkins pipeline: javac build, JUnit tests, Docker image, health check and deployment.
 - Dockerfile and Docker volume for the scores.
 
+[1.1.0]: https://github.com/MohamadSiyam66/javaqz/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/MohamadSiyam66/javaqz/releases/tag/v1.0.0
