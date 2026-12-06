@@ -214,7 +214,7 @@ git commit -am "Describe the change"
 git push                       # Jenkins starts within 2 minutes (or instantly with the webhook)
 ```
 
-The job builds the  branch. Follow the run in *Stage View* (Pipeline Graph View); test results are under *Test Result*. After a green run:
+The job builds the `develop` branch. Follow the run in *Stage View* (Pipeline Graph View); test results are under *Test Result*. After a green run:
 
 ```bash
 docker ps --filter name=devopsquiz
