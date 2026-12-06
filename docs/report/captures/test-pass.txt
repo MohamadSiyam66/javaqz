@@ -1,0 +1,5 @@
+$ javac --release 17 -d build/test-classes -cp build/classes:$JUNIT_JARS test/DevOpsQuizTest.java
+$ java ... (JUnit Platform launcher) --scan-class-path
+[         6 tests found           ]
+[         6 tests successful      ]
+[         0 tests failed          ]

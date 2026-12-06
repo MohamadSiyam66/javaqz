@@ -1,0 +1,9 @@
+.git
+data
+lib
+out
+src/out
+src/data
+build/test-classes
+build/test-reports
+*.log

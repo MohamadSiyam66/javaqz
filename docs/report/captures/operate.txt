@@ -1,0 +1,25 @@
+$ docker run -dit --name devopsquiz-demo --restart unless-stopped -v devopsquiz-demo-data:/app/data devopsquiz-demo:latest
+95f10a2d1d5ce6b74faf683fc8fba91093c9aa8c0e0e89f35730f1bb72ac8ea2
+$ docker ps --filter name=devopsquiz-demo --format 'table {{.Names}}\t{{.Image}}\t{{.Status}}'
+NAMES             IMAGE                    STATUS
+devopsquiz-demo   devopsquiz-demo:latest   Up 40 seconds (healthy)
+$ docker stop devopsquiz-demo
+devopsquiz-demo
+$ docker ps -a --filter name=devopsquiz-demo --format 'table {{.Names}}\t{{.Status}}'
+NAMES             STATUS
+devopsquiz-demo   Exited (143) Less than a second ago
+$ docker start devopsquiz-demo
+devopsquiz-demo
+$ docker restart devopsquiz-demo
+devopsquiz-demo
+$ docker ps --filter name=devopsquiz-demo --format 'table {{.Names}}\t{{.Status}}'
+NAMES             STATUS
+devopsquiz-demo   Up Less than a second (health: starting)
+$ docker exec devopsquiz-demo cat /app/data/highscores.txt
+nimal	8	2026-12-06 15:26:59
+$ docker rm -f devopsquiz-demo
+devopsquiz-demo
+$ docker run -dit --name devopsquiz-demo -v devopsquiz-demo-data:/app/data devopsquiz-demo:latest
+c55c894469d3fca87a4c4e883fdf1135fbe2ec19ec198879bb8fb9f2309bb00f
+$ docker exec devopsquiz-demo cat /app/data/highscores.txt
+nimal	8	2026-12-06 15:26:59

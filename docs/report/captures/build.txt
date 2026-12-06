@@ -1,0 +1,22 @@
+$ cat /etc/os-release | head -2
+PRETTY_NAME="Ubuntu 26.04.1 LTS"
+NAME="Ubuntu"
+$ java -version
+openjdk version "17.0.21.1" 2026-11-17
+OpenJDK Runtime Environment Temurin-17.0.21.1+2 (build 17.0.21.1+2)
+OpenJDK 64-Bit Server VM Temurin-17.0.21.1+2 (build 17.0.21.1+2, mixed mode, sharing)
+$ javac -version
+javac 17.0.21.1
+$ mkdir -p build/classes
+$ javac --release 17 -d build/classes src/DevOpsQuiz.java
+$ ls -l build/classes
+total 40
+-rw-r--r-- 1 root root   752 Dec  6 15:25 DevOpsQuiz$1.class
+-rw-r--r-- 1 root root   461 Dec  6 15:25 DevOpsQuiz$HighScore.class
+-rw-r--r-- 1 root root   762 Dec  6 15:25 DevOpsQuiz$Question.class
+-rw-r--r-- 1 root root 27056 Dec  6 15:25 DevOpsQuiz.class
+$ java -cp build/classes DevOpsQuiz --version
+DevOpsQuiz 1.0.0
+$ java -cp build/classes DevOpsQuiz --health; echo "exit code: $?"
+HEALTHY: DevOpsQuiz 1.0.0, 50 questions, scores folder /home/student/DevOpsQuiz/data
+exit code: 0
