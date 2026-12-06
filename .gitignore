@@ -1,0 +1,22 @@
+# Compiled Java classes
+*.class
+
+# Build output (javac -d build/classes, test classes, JUnit reports)
+build/
+out/
+bin/
+
+# Downloaded tools (the Jenkinsfile downloads the JUnit console JAR)
+lib/*.jar
+
+# Runtime data and logs - scores live in a Docker volume, not in Git
+data/
+*.log
+logs/
+
+# IDE and OS files
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db
