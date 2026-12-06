@@ -1,0 +1,40 @@
+$ docker run -it --rm -v devopsquiz-demo-data:/app/data devopsquiz-demo:latest
+=================================
+          DEVOPS QUIZ
+=================================
+------------- MENU -------------
+DEVOPS QUIZ
+1. Start a quiz
+2026-12-06 15:26:59 [INFO] DevOpsQuiz - Application started (version 1.0.0, 50 questions, scores file /app/data/highscores.txt)
+2. View the rules
+3. Display the high scores
+4. Exit
+
+--------- QUIZ CATEGORY ---------
+=========== QUIZ RESULT ===========
+Score      : 8 / 10
+Percentage : 80.0%
+Great work! You have a strong understanding.
+===================================
+Your score has been saved.
+------------- MENU -------------
+DEVOPS QUIZ
+1. Start a quiz
+2. View the rules
+2026-12-06 15:26:59 [INFO] DevOpsQuiz - Game finished: user=nimal, category=Jenkins, score=8/10
+3. Display the high scores
+4. Exit
+
+------------- HIGH SCORES -------------
+Rank  Username             Score    Game date           
+----------------------------------------------------------
+1     nimal                8/10     2026-12-06 15:26:59 
+------------- MENU -------------
+DEVOPS QUIZ
+1. Start a quiz
+2. View the rules
+3. Display the high scores
+4. Exit
+
+Thank you for playing DevOpsQuiz. Goodbye!
+2026-12-06 15:26:59 [INFO] DevOpsQuiz - Application stopped by the user

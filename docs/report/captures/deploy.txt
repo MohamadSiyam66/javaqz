@@ -1,0 +1,20 @@
+$ docker build -t devopsquiz-demo:1.0.0 -t devopsquiz-demo:latest . 2>&1 | grep -E '^#[0-9]+ \[|naming to'
+#1 [internal] load build definition from Dockerfile
+#2 [internal] load metadata for docker.io/library/eclipse-temurin:17-jre
+#3 [internal] load .dockerignore
+#4 [internal] load build context
+#5 [1/4] FROM docker.io/library/eclipse-temurin:17-jre@sha256:d5ba8a33c5ed157816c148ec3010926438430d197cd435324c9ef17fd86df75f
+#6 [3/4] RUN useradd --system --uid 1001 quiz     && mkdir -p /app/data     && chown quiz:quiz /app/data
+#7 [2/4] WORKDIR /app
+#8 [4/4] COPY build/classes/ /app/classes/
+#9 naming to docker.io/library/devopsquiz-demo:1.0.0 done
+#9 naming to docker.io/library/devopsquiz-demo:latest done
+$ docker images devopsquiz-demo
+IMAGE                    ID             DISK USAGE   CONTENT SIZE   EXTRA
+devopsquiz-demo:1.0.0    dd2d85d0d9ad        427MB          110MB        
+devopsquiz-demo:latest   dd2d85d0d9ad        427MB          110MB        
+$ docker volume create devopsquiz-demo-data
+devopsquiz-demo-data
+$ docker run --rm -v devopsquiz-demo-data:/app/data devopsquiz-demo:latest --health; echo "exit code: $?"
+HEALTHY: DevOpsQuiz 1.0.0, 50 questions, scores folder /app/data
+exit code: 0

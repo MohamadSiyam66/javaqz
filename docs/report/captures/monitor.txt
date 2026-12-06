@@ -1,0 +1,24 @@
+$ docker logs --timestamps devopsquiz-demo
+2026-12-06T15:27:46.396220597Z 2026-12-06 15:27:46 [INFO] DevOpsQuiz - Application started (version 1.0.0, 50 questions, scores file /app/data/highscores.txt)
+2026-12-06T15:27:46.396277470Z =================================
+2026-12-06T15:27:46.396281635Z           DEVOPS QUIZ
+2026-12-06T15:27:46.396283713Z =================================
+2026-12-06T15:27:46.396285151Z 
+2026-12-06T15:27:46.396287226Z ------------- MENU -------------
+2026-12-06T15:27:46.396288819Z DEVOPS QUIZ
+2026-12-06T15:27:46.396290633Z 1. Start a quiz
+2026-12-06T15:27:46.396292199Z 2. View the rules
+2026-12-06T15:27:46.396418478Z 3. Display the high scores
+2026-12-06T15:27:46.396429597Z 4. Exit
+$ docker run --name quiz-demo-no-tty devopsquiz-demo:latest > /dev/null
+2026-12-06 15:27:47 [INFO] DevOpsQuiz - Application started (version 1.0.0, 50 questions, scores file /app/data/highscores.txt)
+2026-12-06 15:27:47 [ERROR] DevOpsQuiz - Input stream closed - no interactive terminal attached (NoSuchElementException). Run the container with -it.
+$ docker ps -a --filter name=quiz-demo-no-tty --format 'table {{.Names}}\t{{.Status}}'
+NAMES              STATUS
+quiz-demo-no-tty   Exited (2) Less than a second ago
+$ docker logs quiz-demo-no-tty 2>&1 | grep -E 'INFO|ERROR'
+2026-12-06 15:27:47 [INFO] DevOpsQuiz - Application started (version 1.0.0, 50 questions, scores file /app/data/highscores.txt)
+2026-12-06 15:27:47 [ERROR] DevOpsQuiz - Input stream closed - no interactive terminal attached (NoSuchElementException). Run the container with -it.
+$ docker run --rm -v devopsquiz-demo-data:/app/data:ro devopsquiz-demo:latest --health; echo "exit code: $?"
+UNHEALTHY: scores folder is not writable: /app/data
+exit code: 1
